@@ -11,7 +11,7 @@
 		}
 	},
 	"admin/services/fchomo/global": {
-		"title": "Global",
+		"title": "全局(全局设置)",
 		"order": 10,
 		"action": {
 			"type": "view",
@@ -19,7 +19,7 @@
 		}
 	},
 	"admin/services/fchomo/client": {
-		"title": "Client",
+		"title": "客户端(mihomo本体设置)",
 		"order": 20,
 		"action": {
 			"type": "view",
@@ -27,7 +27,7 @@
 		}
 	},
 	"admin/services/fchomo/hosts": {
-		"title": "Hosts",
+		"title": "Hosts(域名指定IP)",
 		"order": 25,
 		"action": {
 			"type": "view",
@@ -35,7 +35,7 @@
 		}
 	},
 	"admin/services/fchomo/inbound": {
-		"title": "Inbound",
+		"title": "入站(本地监听端口)",
 		"order": 27,
 		"action": {
 			"type": "view",
@@ -43,7 +43,7 @@
 		}
 	},
 	"admin/services/fchomo/outbound": {
-		"title": "Outbound",
+		"title": "出站(clash订阅)",
 		"order": 30,
 		"action": {
 			"type": "view",
@@ -59,7 +59,7 @@
 		}
 	},
 	"admin/services/fchomo/server": {
-		"title": "Server",
+		"title": "服务器(可以自定义http+socks代理)",
 		"order": 40,
 		"action": {
 			"type": "view",
@@ -67,7 +67,7 @@
 		}
 	},
 	"admin/services/fchomo/log": {
-		"title": "Log",
+		"title": "日志(无法启动mihomo报错查看)",
 		"order": 60,
 		"action": {
 			"type": "view",

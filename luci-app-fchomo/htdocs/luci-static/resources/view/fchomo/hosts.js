@@ -24,7 +24,7 @@ return view.extend({
 
 	render(content) {
 		return E([
-			E('h2', _('Hosts')),
+			E('h2', _('Hosts(域名指定IP)')),
 			E('p', { 'class': 'cbi-section-descr' }, _('Custom internal hosts. Support <code>yaml</code> or <code>json</code> format.')),
 			E('p', {}, E('textarea', {
 				'class': 'cbi-input-textarea',

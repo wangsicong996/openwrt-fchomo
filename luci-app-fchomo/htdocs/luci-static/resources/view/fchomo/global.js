@@ -157,7 +157,7 @@ return view.extend({
 		s = m.section(form.NamedSection, 'config', 'fchomo');
 
 		/* Overview START */
-		s.tab('status', _('Overview'));
+		s.tab('status', _('概览(上传基础包+检测状态)'));
 
 		/* Service status */
 		o = s.taboption('status', form.SectionValue, '_status', form.NamedSection, 'config', 'fchomo', _('Service status'));
@@ -173,7 +173,7 @@ return view.extend({
 			return E('strong', [features.app_version || _('Unknown')]);
 		}
 
-		so = ss.option(form.DummyValue, '_client_status', _('Client status'));
+		so = ss.option(form.DummyValue, '_client_status', E('span', { 'style': 'color:#4da3ff' }, _('客户端状态(mihomo是否启动)')));
 		so.cfgvalue = function() { return hm.renderStatus('_client_bar', CisRunning ? { ...CclashAPI, dashboard_repo: dashboard_repo } : false, 'mihomo-c') }
 		poll.add(function() {
 			return hm.getServiceStatus('mihomo-c').then((isRunning) => {
@@ -181,7 +181,7 @@ return view.extend({
 			});
 		})
 
-		so = ss.option(form.DummyValue, '_server_status', _('Server status'));
+		so = ss.option(form.DummyValue, '_server_status', _('服务端状态(本地proxy服务)'));
 		so.cfgvalue = function() { return hm.renderStatus('_server_bar', SisRunning ? { ...SclashAPI, dashboard_repo: dashboard_repo } : false, 'mihomo-s') }
 		poll.add(function() {
 			return hm.getServiceStatus('mihomo-s').then((isRunning) => {
@@ -341,7 +341,7 @@ return view.extend({
 			return this.super('remove', section_id);
 		};
 
-		so = ss.option(form.ListValue, '_dashboard_version', _('Dashboard version'));
+		so = ss.option(form.ListValue, '_dashboard_version', E('span', { 'style': 'color:#4da3ff' }, _('面板版本(切换节点用)')));
 		so.default = hm.dashrepos[0][0];
 		hm.dashrepos.forEach((repo) => {
 			so.value.apply(so, repo);
@@ -415,7 +415,7 @@ return view.extend({
 		o = s.taboption('general', form.SectionValue, '_global', form.NamedSection, 'global', 'fchomo', _('General settings'));
 		ss = o.subsection;
 
-		so = ss.option(form.ListValue, 'mode', _('Operation mode'));
+		so = ss.option(form.ListValue, 'mode', E('span', { 'style': 'color:#4da3ff' }, _('运行规则(全局or规则)')));
 		so.value('direct', _('Direct'));
 		so.value('rule', _('Rule'));
 		so.value('global', _('Global'));
@@ -628,7 +628,7 @@ return view.extend({
 		/* TLS END */
 
 		/* API START */
-		s.tab('api', _('API'));
+		s.tab('api', _('API(面板设置)'));
 
 		/* API settings */
 		o = s.taboption('api', form.SectionValue, '_api', form.NamedSection, 'api', 'fchomo', null);
@@ -675,7 +675,7 @@ return view.extend({
 		so.placeholder = '/dns-query';
 		so.depends({'external_controller_tls_port': /\d+/});
 
-		so = ss.option(form.Value, 'secret', _('API secret'),
+		so = ss.option(form.Value, 'secret', E('span', { 'style': 'color:#4da3ff' }, _('api令牌(必须填写)')),
 			_('Random will be used if empty.'));
 		so.password = true;
 		/* API END */
@@ -752,7 +752,7 @@ return view.extend({
 		/* Experimental END */
 
 		/* ACL START */
-		s.tab('control', _('Access Control'));
+		s.tab('control', _('访问控制(是否经过mihomo)'));
 
 		/* Access Control settings */
 		o = s.taboption('control', form.SectionValue, '_control', form.NamedSection, 'routing', 'fchomo', null);

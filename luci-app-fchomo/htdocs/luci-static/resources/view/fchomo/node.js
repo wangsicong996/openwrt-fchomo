@@ -2212,7 +2212,7 @@ return view.extend({
 		/* Proxy Node END */
 
 		/* Provider START */
-		s.tab('provider', _('Provider'));
+		s.tab('provider', _('供应商(clash订阅链接)'));
 
 		/* Provider */
 		o = s.taboption('provider', form.SectionValue, '_provider', hm.GridSection, 'provider', null);
